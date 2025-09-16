@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolMart - Vehicle Service Tools Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --chocolate-cosmos: #641220ff;
+            --burgundy: #6e1423ff;
+            --burgundy-2: #85182aff;
+            --madder: #a11d33ff;
+            --madder-2: #a71e34ff;
+            --red-ncs: #b21e35ff;
+            --red-ncs-2: #bd1f36ff;
+            --cardinal: #c71f37ff;
+            --crimson: #da1e37ff;
+            --poppy: #e01e37ff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #1a202c;
+            background-color: #f7fafc;
+        }
+
+        .bg-primary {
+            background-color: var(--burgundy);
+        }
+
+        .bg-secondary {
+            background-color: var(--red-ncs);
+        }
+
+        .text-primary {
+            color: var(--burgundy);
+        }
+
+        .text-secondary {
+            color: var(--red-ncs);
+        }
+
+        .border-primary {
+            border-color: var(--burgundy);
+        }
+
+        .border-secondary {
+            border-color: var(--red-ncs);
+        }
+
+        .hover-bg-secondary:hover {
+            background-color: var(--red-ncs-2);
+        }
+
+        /* Added for the success message pop-up */
+        .notification-success {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background-color: #10B981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .notification-success.show {
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Custom style for the home page background */
+        .home-background {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://cdn.create.vista.com/api/media/medium/510177656/stock-photo-work-tool-wizard-screwdrivers-pliers-wire-cutters-building-level-tape?token=');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <div id="app" class="flex flex-col min-h-screen">
+
+        <header class="bg-primary text-white py-4 shadow-lg fixed top-0 w-full z-50">
+            <div class="container mx-auto flex justify-between items-center px-4 md:px-6">
+                <a href="#home" class="text-2xl font-bold rounded-lg p-2 transition-all duration-300 hover:scale-105">ToolMart</a>
+
+                <nav class="hidden md:flex space-x-6 font-medium">
+                    <a href="#home" class="hover:text-gray-300 transition-colors duration-300 rounded-lg p-2 hover:bg-red-ncs-2">Home</a>
+                    <a href="#shop" class="hover:text-gray-300 transition-colors duration-300 rounded-lg p-2 hover:bg-red-ncs-2">Shop</a>
+                    <a href="#contact" class="hover:text-gray-300 transition-colors duration-300 rounded-lg p-2 hover:bg-red-ncs-2">Contact</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button id="account-btn" class="text-white hover:text-gray-300 transition-transform duration-300 hover:scale-110">
+                        <i class="fas fa-user text-xl"></i>
+                    </button>
+                    <div class="relative">
+                        <button id="cart-btn" class="text-white hover:text-gray-300 transition-transform duration-300 hover:scale-110">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                        </button>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-secondary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </div>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav id="mobile-menu" class="hidden md:hidden bg-primary text-white mt-4 transition-all duration-300 ease-in-out">
+                <ul class="flex flex-col items-center space-y-4 py-4 font-medium">
+                    <li><a href="#home" class="hover:text-gray-300 transition-colors duration-300 rounded-lg p-2 w-full text-center">Home</a></li>
+                    <li><a href="#shop" class="hover:text-gray-300 transition-colors duration-300 rounded-lg p-2 w-full text-center">Shop</a></li>
+                    <li><a href="#contact" class="hover:text-gray-300 transition-colors duration-300 rounded-lg p-2 w-full text-center">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="flex-grow pt-16">
+            <section id="home" class="page min-h-screen-minus-header flex items-center justify-center home-background">
+                <div class="container mx-auto text-center p-6 md:p-12">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 max-w-4xl mx-auto">
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary mb-6">ToolMart</h1>
+                        <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-2xl mx-auto">All Vehicle Tools in One Place</p>
+                        <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 mb-8">
+                            <div class="relative w-full">
+                                <input id="home-search-input" type="text" placeholder="Search for a full tool name..." class="w-full pl-4 pr-12 py-3 rounded-full border-2 border-gray-300 focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 transition-all duration-300">
+                                <button id="search-btn" class="absolute right-0 top-0 h-full px-6 bg-secondary text-white rounded-r-full hover-bg-secondary transition-colors duration-300">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <a href="#shop" class="inline-block bg-secondary text-white font-semibold py-3 px-8 rounded-full shadow-lg transition-transform duration-300 transform hover:scale-105 hover:bg-red-ncs-2">Shop Now</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="brands" class="py-16 bg-gray-50">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center text-primary mb-12">Our Trusted Brands</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                        <a href="https://www.boschtools.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/e01e37/ffffff?text=Bosch" alt="Bosch Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Bosch</p>
+                        </a>
+                        <a href="https://www.makitatools.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/a11d33/ffffff?text=Makita" alt="Makita Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Makita</p>
+                        </a>
+                        <a href="https://www.dewalt.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/6e1423/ffffff?text=DeWalt" alt="DeWalt Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">DeWalt</p>
+                        </a>
+                        <a href="https://www.stanleytools.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/85182a/ffffff?text=Stanley" alt="Stanley Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Stanley</p>
+                        </a>
+                        <a href="https://www.blackanddecker.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/c71f37/ffffff?text=B+D" alt="Black+Decker Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Black+Decker</p>
+                        </a>
+                        <a href="https://www.hitachi-koki.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/641220/ffffff?text=Hitachi" alt="Hitachi Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Hitachi</p>
+                        </a>
+                        <a href="https://www.milwaukeetool.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/a71e34/ffffff?text=Milwaukee" alt="Milwaukee Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Milwaukee</p>
+                        </a>
+                        <a href="https://www.hilti.group/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/bd1f36/ffffff?text=Hilti" alt="Hilti Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Hilti</p>
+                        </a>
+                        <a href="https://www.festool.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/b21e35/ffffff?text=Festool" alt="Festool Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Festool</p>
+                        </a>
+                        <a href="https://www.snapontools.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/da1e37/ffffff?text=Snap-On" alt="Snap-On Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Snap-On</p>
+                        </a>
+                        <a href="https://www.craftsman.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/e01e37/ffffff?text=Craftsman" alt="Craftsman Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Craftsman</p>
+                        </a>
+                        <a href="https://www.knipex.com/" target="_blank" class="flex flex-col items-center p-4 bg-white rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:shadow-lg">
+                            <img src="https://placehold.co/100x50/c71f37/ffffff?text=Knipex" alt="Knipex Logo" class="h-16 w-auto mb-2">
+                            <p class="text-sm font-semibold text-gray-800">Knipex</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="shop" class="page hidden py-16 bg-gray-100 min-h-screen-minus-header">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                        <h2 class="text-4xl font-bold text-primary mb-4 md:mb-0">Our Products</h2>
+                        <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 w-full md:w-auto">
+                            <select id="category-filter" class="form-select w-full md:w-48 p-3 rounded-xl border border-gray-300 focus:ring-secondary focus:border-secondary transition-all duration-300 shadow-sm">
+                                <option value="All Categories">All Categories</option>
+                                <option value="Power Tools">Power Tools</option>
+                                <option value="Sockets & Fastening Tools">Sockets & Fastening Tools</option>
+                                <option value="Hand Tools">Hand Tools</option>
+                                <option value="Measuring & Diagnostic Tools">Measuring & Diagnostic Tools</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                        </div>
+                </div>
+            </section>
+
+            <section id="contact" class="page hidden py-16 bg-gray-100 min-h-screen-minus-header flex flex-col md:flex-row items-center justify-center">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                        <h2 class="text-4xl font-bold text-primary text-center mb-8">Contact Us</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div>
+                                <h3 class="text-2xl font-semibold mb-4 text-primary">Get in Touch</h3>
+                                <div class="space-y-4 text-gray-700">
+                                    <p><i class="fas fa-map-marker-alt text-secondary mr-3"></i> <strong>Address:</strong> 123 ToolMart Drive, Toolville, CA 90210</p>
+                                    <p><i class="fas fa-phone-alt text-secondary mr-3"></i> <strong>Phone:</strong> (123) 456-7890</p>
+                                    <p><i class="fas fa-envelope text-secondary mr-3"></i> <strong>Email:</strong> support@toolmart.com</p>
+                                </div>
+                                <div class="mt-8">
+                                    <h3 class="text-2xl font-semibold mb-4 text-primary">Business Hours</h3>
+                                    <ul class="text-gray-700 space-y-1">
+                                        <li>Monday - Friday: 9:00 AM - 6:00 PM</li>
+                                        <li>Saturday: 10:00 AM - 4:00 PM</li>
+                                        <li>Sunday: Closed</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-8 rounded-2xl overflow-hidden shadow-lg">
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.649692489007!2d144.96305731531647!3d-37.81362777975199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf57717f9b87e2202!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1sen!2sus!4v1628109867990!5m2!1sen!2sus"
+                                        width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                                </div>
+                            </div>
+                            <form id="contact-form" class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-gray-700 font-semibold mb-2">Name</label>
+                                    <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-secondary focus:border-secondary" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                                    <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-secondary focus:border-secondary" required>
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                                    <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-secondary focus:border-secondary" required></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-secondary text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-transform duration-300 transform hover:scale-105 hover-bg-secondary">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cart-page" class="page hidden fixed inset-0 z-50 overflow-y-auto bg-gray-100 transition-transform duration-300 transform translate-x-full">
+                <div class="relative bg-white p-8 md:p-12 rounded-t-3xl shadow-2xl h-full flex flex-col">
+                    <div class="flex justify-between items-center border-b pb-4 mb-6 sticky top-0 bg-white">
+                        <h2 class="text-3xl font-bold text-primary">Your Cart</h2>
+                        <button id="cart-page-close-btn" class="text-gray-500 hover:text-gray-800 transition-colors duration-200">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    <div id="cart-items" class="flex-grow overflow-y-auto space-y-6">
+                        </div>
+                    <div class="border-t pt-6 mt-6 sticky bottom-0 bg-white">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xl font-semibold text-gray-700">Total:</span>
+                            <span id="cart-total" class="text-2xl font-bold text-secondary">₹0.00</span>
+                        </div>
+                        <button id="checkout-btn" class="w-full bg-secondary text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-transform duration-300 transform hover:scale-105 hover-bg-secondary">
+                            Checkout
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="account-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 z-50 flex items-center justify-center hidden">
+            <div class="bg-white p-8 md:p-10 rounded-2xl shadow-2xl w-full max-w-md mx-4 transform transition-all duration-300 scale-95 opacity-0">
+                <div class="flex justify-end">
+                    <button id="close-account-modal-btn" class="text-gray-500 hover:text-gray-800 transition-colors duration-200">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <h2 class="text-3xl font-bold text-primary text-center mb-6">Create Account</h2>
+                <form id="account-form" class="space-y-4">
+                    <div>
+                        <label for="account-name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                        <input type="text" id="account-name" name="account-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-secondary focus:border-secondary" required>
+                    </div>
+                    <div>
+                        <label for="account-email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                        <input type="email" id="account-email" name="account-email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-secondary focus:border-secondary" required>
+                    </div>
+                    <div>
+                        <label for="account-password" class="block text-gray-700 font-semibold mb-2">Password</label>
+                        <input type="password" id="account-password" name="account-password" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-secondary focus:border-secondary" required>
+                    </div>
+                    <button type="submit" class="w-full bg-secondary text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-transform duration-300 transform hover:scale-105 hover-bg-secondary">
+                        Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="bg-primary text-white py-8 mt-auto shadow-inner">
+            <div class="container mx-auto px-4 md:px-6 text-center">
+                <p>© 2024 ToolMart. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const app = document.getElementById('app');
+            const homePage = document.getElementById('home');
+            const shopPage = document.getElementById('shop');
+            const contactPage = document.getElementById('contact');
+            const cartPage = document.getElementById('cart-page');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('header nav a');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const accountBtn = document.getElementById('account-btn');
+            const cartBtn = document.getElementById('cart-btn');
+            const cartCount = document.getElementById('cart-count');
+            const cartPageCloseBtn = document.getElementById('cart-page-close-btn');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const productGrid = document.getElementById('product-grid');
+            const categoryFilter = document.getElementById('category-filter');
+            const homeSearchInput = document.getElementById('home-search-input');
+            const searchBtn = document.getElementById('search-btn');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalSpan = document.getElementById('cart-total');
+            const brandsSection = document.getElementById('brands');
+            const contactForm = document.getElementById('contact-form');
+
+            const accountModal = document.getElementById('account-modal');
+            const closeAccountModalBtn = document.getElementById('close-account-modal-btn');
+            const accountForm = document.getElementById('account-form');
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let products = [{
+                id: 1,
+                name: "Drill Machine",
+                category: "Power Tools",
+                description: "A versatile tool for drilling holes in various materials.",
+                price: 2800,
+                image: "https://placehold.co/300x200/a11d33/ffffff?text=Drill+Machine",
+                brand: "Bosch"
+            }, {
+                id: 2,
+                name: "Angle Grinder",
+                category: "Power Tools",
+                description: "Used for grinding and polishing various materials.",
+                price: 3500,
+                image: "https://placehold.co/300x200/c71f37/ffffff?text=Angle+Grinder",
+                brand: "DeWalt"
+            }, {
+                id: 3,
+                name: "Circular Saw",
+                category: "Power Tools",
+                description: "A handheld saw for cutting straight lines in wood and other materials.",
+                price: 4200,
+                image: "https://placehold.co/300x200/bd1f36/ffffff?text=Circular+Saw",
+                brand: "Makita"
+            }, {
+                id: 4,
+                name: "Jigsaw",
+                category: "Power Tools",
+                description: "Ideal for cutting intricate curves and shapes.",
+                price: 3800,
+                image: "https://placehold.co/300x200/da1e37/ffffff?text=Jigsaw",
+                brand: "Stanley"
+            }, {
+                id: 5,
+                name: "Impact Driver",
+                category: "Power Tools",
+                description: "Provides strong, rotational bursts for driving screws and tightening nuts.",
+                price: 5500,
+                image: "https://placehold.co/300x200/641220/ffffff?text=Impact+Driver",
+                brand: "Milwaukee"
+            }, {
+                id: 6,
+                name: "Rotary Hammer",
+                category: "Power Tools",
+                description: "A heavy-duty drill for hammering into masonry and concrete.",
+                price: 6200,
+                image: "https://placehold.co/300x200/a71e34/ffffff?text=Rotary+Hammer",
+                brand: "Hitachi"
+            }, {
+                id: 7,
+                name: "Heat Gun",
+                category: "Power Tools",
+                description: "Versatile tool for stripping paint, thawing pipes, and more.",
+                price: 1800,
+                image: "https://placehold.co/300x200/e01e37/ffffff?text=Heat+Gun",
+                brand: "Black+Decker"
+            }, {
+                id: 8,
+                name: "Sander",
+                category: "Power Tools",
+                description: "Creates a smooth finish on surfaces.",
+                price: 2600,
+                image: "https://placehold.co/300x200/85182a/ffffff?text=Sander",
+                brand: "Festool"
+            }, {
+                id: 9,
+                name: "Cut-Off Saw",
+                category: "Power Tools",
+                description: "Powerful saw for cutting through metal and concrete.",
+                price: 7200,
+                image: "https://placehold.co/300x200/a11d33/ffffff?text=Cut-Off+Saw",
+                brand: "Snap-On"
+            }, {
+                id: 10,
+                name: "Polisher/Buffer",
+                category: "Power Tools",
+                description: "Ideal for polishing vehicles and other surfaces.",
+                price: 3900,
+                image: "https://placehold.co/300x200/c71f37/ffffff?text=Polisher",
+                brand: "Craftsman"
+            }, {
+                id: 11,
+                name: "Socket Set",
+                category: "Sockets & Fastening Tools",
+                description: "Comprehensive metric and imperial socket set for all jobs.",
+                price: 2200,
+                image: "https://placehold.co/300x200/bd1f36/ffffff?text=Socket+Set",
+                brand: "Stanley"
+            }, {
+                id: 12,
+                name: "Ratchet Handle",
+                category: "Sockets & Fastening Tools",
+                description: "A reversible tool for tightening and loosening nuts and bolts.",
+                price: 1500,
+                image: "https://placehold.co/300x200/da1e37/ffffff?text=Ratchet+Handle",
+                brand: "DeWalt"
+            }, {
+                id: 13,
+                name: "Torque Wrench",
+                category: "Sockets & Fastening Tools",
+                description: "Ensures precise tightening of bolts to manufacturer specifications.",
+                price: 3800,
+                image: "https://placehold.co/300x200/641220/ffffff?text=Torque+Wrench",
+                brand: "Snap-On"
+            }, {
+                id: 14,
+                name: "Impact Socket",
+                category: "Sockets & Fastening Tools",
+                description: "A durable socket designed for use with impact wrenches.",
+                price: 2400,
+                image: "https://placehold.co/300x200/a71e34/ffffff?text=Impact+Socket",
+                brand: "Milwaukee"
+            }, {
+                id: 15,
+                name: "Extension Bar",
+                category: "Sockets & Fastening Tools",
+                description: "Extends the reach of a socket to get into tight spaces.",
+                price: 1200,
+                image: "https://placehold.co/300x200/e01e37/ffffff?text=Extension+Bar",
+                brand: "Craftsman"
+            }, {
+                id: 16,
+                name: "Universal Joint (U-Joint)",
+                category: "Sockets & Fastening Tools",
+                description: "Allows a socket to be used at an angle.",
+                price: 1400,
+                image: "https://placehold.co/300x200/85182a/ffffff?text=U-Joint",
+                brand: "Stanley"
+            }, {
+                id: 17,
+                name: "Screwdriver Set",
+                category: "Sockets & Fastening Tools",
+                description: "A complete set of screwdrivers for various screws.",
+                price: 900,
+                image: "https://placehold.co/300x200/a11d33/ffffff?text=Screwdriver+Set",
+                brand: "Bosch"
+            }, {
+                id: 18,
+                name: "Allen Keys",
+                category: "Sockets & Fastening Tools",
+                description: "Set of L-shaped wrenches for hexagonal sockets.",
+                price: 700,
+                image: "https://placehold.co/300x200/c71f37/ffffff?text=Allen+Keys",
+                brand: "Knipex"
+            }, {
+                id: 19,
+                name: "Nut Driver",
+                category: "Sockets & Fastening Tools",
+                description: "A tool used for tightening and loosening nuts.",
+                price: 850,
+                image: "https://placehold.co/300x200/bd1f36/ffffff?text=Nut+Driver",
+                brand: "DeWalt"
+            }, {
+                id: 20,
+                name: "Bit Set",
+                category: "Sockets & Fastening Tools",
+                description: "A wide variety of bits for driving different types of screws.",
+                price: 1100,
+                image: "https://placehold.co/300x200/da1e37/ffffff?text=Bit+Set",
+                brand: "Makita"
+            }, {
+                id: 21,
+                name: "Hammer",
+                category: "Hand Tools",
+                description: "Basic tool for pounding and shaping.",
+                price: 400,
+                image: "https://placehold.co/300x200/641220/ffffff?text=Hammer",
+                brand: "Stanley"
+            }, {
+                id: 22,
+                name: "Screwdriver (Flat & Phillips)",
+                category: "Hand Tools",
+                description: "Essential for a variety of tasks.",
+                price: 350,
+                image: "https://placehold.co/300x200/a71e34/ffffff?text=Screwdriver",
+                brand: "Black+Decker"
+            }, {
+                id: 23,
+                name: "Pliers",
+                category: "Hand Tools",
+                description: "For gripping and holding objects.",
+                price: 500,
+                image: "https://placehold.co/300x200/e01e37/ffffff?text=Pliers",
+                brand: "Knipex"
+            }, {
+                id: 24,
+                name: "Wrench/Spanner",
+                category: "Hand Tools",
+                description: "Used to provide grip and leverage to turn bolts and nuts.",
+                price: 750,
+                image: "https://placehold.co/300x200/85182a/ffffff?text=Wrench",
+                brand: "Snap-On"
+            }, {
+                id: 25,
+                name: "Adjustable Wrench",
+                category: "Hand Tools",
+                description: "Versatile wrench that can be adjusted for different sizes.",
+                price: 900,
+                image: "https://placehold.co/300x200/a11d33/ffffff?text=Adjustable+Wrench",
+                brand: "Craftsman"
+            }, {
+                id: 26,
+                name: "Tape Measure",
+                category: "Hand Tools",
+                description: "Used for measuring distances.",
+                price: 300,
+                image: "https://placehold.co/300x200/c71f37/ffffff?text=Tape+Measure",
+                brand: "Bosch"
+            }, {
+                id: 27,
+                name: "Hand Saw",
+                category: "Hand Tools",
+                description: "For cutting wood and other materials.",
+                price: 650,
+                image: "https://placehold.co/300x200/bd1f36/ffffff?text=Hand+Saw",
+                brand: "Makita"
+            }, {
+                id: 28,
+                name: "Utility Knife",
+                category: "Hand Tools",
+                description: "A retractable blade knife for cutting various materials.",
+                price: 250,
+                image: "https://placehold.co/300x200/da1e37/ffffff?text=Utility+Knife",
+                brand: "Stanley"
+            }, {
+                id: 29,
+                name: "File",
+                category: "Hand Tools",
+                description: "For shaping and smoothing materials.",
+                price: 350,
+                image: "https://placehold.co/300x200/641220/ffffff?text=File",
+                brand: "Hitachi"
+            }, {
+                id: 30,
+                name: "Chisel",
+                category: "Hand Tools",
+                description: "Used for carving or cutting hard materials.",
+                price: 400,
+                image: "https://placehold.co/300x200/a71e34/ffffff?text=Chisel",
+                brand: "Milwaukee"
+            }, {
+                id: 31,
+                name: "Measuring Tape",
+                category: "Measuring & Diagnostic Tools",
+                description: "A flexible ruler for measuring length.",
+                price: 300,
+                image: "https://placehold.co/300x200/e01e37/ffffff?text=Measuring+Tape",
+                brand: "Stanley"
+            }, {
+                id: 32,
+                name: "Vernier Caliper",
+                category: "Measuring & Diagnostic Tools",
+                description: "For precise measurement of linear dimensions.",
+                price: 1200,
+                image: "https://placehold.co/300x200/85182a/ffffff?text=Vernier+Caliper",
+                brand: "Bosch"
+            }, {
+                id: 33,
+                name: "Micrometer",
+                category: "Measuring & Diagnostic Tools",
+                description: "Used for highly accurate measurements of small distances.",
+                price: 1800,
+                image: "https://placehold.co/300x200/a11d33/ffffff?text=Micrometer",
+                brand: "DeWalt"
+            }, {
+                id: 34,
+                name: "Feeler Gauge",
+                category: "Measuring & Diagnostic Tools",
+                description: "A tool used to measure narrow gaps.",
+                price: 500,
+                image: "https://placehold.co/300x200/c71f37/ffffff?text=Feeler+Gauge",
+                brand: "Craftsman"
+            }, {
+                id: 35,
+                name: "Dial Gauge",
+                category: "Measuring & Diagnostic Tools",
+                description: "Measures small linear distances with precision.",
+                price: 2500,
+                image: "https://placehold.co/300x200/bd1f36/ffffff?text=Dial+Gauge",
+                brand: "Snap-On"
+            }, {
+                id: 36,
+                name: "Tire Pressure Gauge",
+                category: "Measuring & Diagnostic Tools",
+                description: "Measures the pressure of tires.",
+                price: 800,
+                image: "https://placehold.co/300x200/da1e37/ffffff?text=Tire+Gauge",
+                brand: "Stanley"
+            }, {
+                id: 37,
+                name: "Multimeter",
+                category: "Measuring & Diagnostic Tools",
+                description: "Essential tool for electrical diagnostics in vehicles.",
+                price: 1600,
+                image: "https://placehold.co/300x200/641220/ffffff?text=Multimeter",
+                brand: "Bosch"
+            }, {
+                id: 38,
+                name: "OBD-II Scanner",
+                category: "Measuring & Diagnostic Tools",
+                description: "Advanced scanner for reading vehicle trouble codes.",
+                price: 3200,
+                image: "https://placehold.co/300x200/a71e34/ffffff?text=OBD-II+Scanner",
+                brand: "Autel"
+            }, {
+                id: 39,
+                name: "Compression Tester",
+                category: "Measuring & Diagnostic Tools",
+                description: "Measures cylinder compression in engines.",
+                price: 2900,
+                image: "https://placehold.co/300x200/e01e37/ffffff?text=Compression+Tester",
+                brand: "Craftsman"
+            }, {
+                id: 40,
+                name: "Infrared Thermometer",
+                category: "Measuring & Diagnostic Tools",
+                description: "Measures temperature from a distance.",
+                price: 2100,
+                image: "https://placehold.co/300x200/85182a/ffffff?text=Infrared+Thermometer",
+                brand: "Milwaukee"
+            }, ];
+
+            // Function to render pages based on hash
+            const renderPage = (hash) => {
+                const pages = [homePage, shopPage, contactPage];
+                pages.forEach(page => page.classList.add('hidden'));
+
+                let currentPage;
+                switch (hash) {
+                    case '#shop':
+                        currentPage = shopPage;
+                        brandsSection.classList.add('hidden');
+                        break;
+                    case '#contact':
+                        currentPage = contactPage;
+                        brandsSection.classList.add('hidden');
+                        break;
+                    default:
+                        currentPage = homePage;
+                        brandsSection.classList.remove('hidden');
+                        break;
+                }
+                currentPage.classList.remove('hidden');
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            };
+
+            // Initial page render
+            renderPage(window.location.hash || '#home');
+
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const hash = link.getAttribute('href');
+                    window.location.hash = hash;
+                    mobileMenu.classList.add('hidden');
+                    renderPage(hash);
+                });
+            });
+
+            // Handle hash change for browser navigation
+            window.addEventListener('hashchange', () => {
+                renderPage(window.location.hash);
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Cart and Account button handlers
+            cartBtn.addEventListener('click', () => {
+                cartPage.classList.remove('hidden');
+                cartPage.classList.remove('translate-x-full');
+                cartPage.classList.add('translate-x-0');
+            });
+
+            cartPageCloseBtn.addEventListener('click', () => {
+                cartPage.classList.add('translate-x-full');
+                setTimeout(() => {
+                    cartPage.classList.add('hidden');
+                }, 300);
+            });
+
+            accountBtn.addEventListener('click', () => {
+                accountModal.classList.remove('hidden');
+                accountModal.querySelector('div').classList.remove('scale-95', 'opacity-0');
+                accountModal.querySelector('div').classList.add('scale-100', 'opacity-100');
+            });
+
+            closeAccountModalBtn.addEventListener('click', () => {
+                accountModal.querySelector('div').classList.remove('scale-100', 'opacity-100');
+                accountModal.querySelector('div').classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    accountModal.classList.add('hidden');
+                }, 300);
+            });
+
+            accountModal.addEventListener('click', (e) => {
+                if (e.target === accountModal) {
+                    closeAccountModalBtn.click();
+                }
+            });
+
+            // Function to render products
+            const renderProducts = (toolsToDisplay = products) => {
+                productGrid.innerHTML = '';
+
+                if (toolsToDisplay.length === 0) {
+                    productGrid.innerHTML = `<p class="col-span-full text-center text-xl text-gray-500">No tools found. Please check the name and try again.</p>`;
+                    return;
+                }
+
+                toolsToDisplay.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl';
+                    productCard.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-40 object-cover rounded-lg mb-4">
+                        <h3 class="text-xl font-semibold text-primary mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-4 flex-grow">${product.description}</p>
+                        <span class="text-2xl font-bold text-secondary mb-4">₹${product.price.toLocaleString('en-IN')}</span>
+                        <button class="add-to-cart-btn bg-secondary text-white font-semibold py-2 px-6 rounded-full w-full transition-transform duration-300 transform hover:scale-105 hover-bg-secondary" data-id="${product.id}">
+                            Add to Cart
+                        </button>
+                    `;
+                    productGrid.appendChild(productCard);
+                });
+            };
+
+            // Function to update cart count
+            const updateCartCount = () => {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCount.textContent = totalItems;
+            };
+
+            // Function to render cart items
+            const renderCart = () => {
+                cartItemsContainer.innerHTML = '';
+                let total = 0;
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `<p class="text-center text-gray-500">Your cart is empty.</p>`;
+                } else {
+                    cart.forEach(item => {
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'flex items-center space-x-4 bg-gray-50 p-4 rounded-xl shadow-md';
+                        cartItem.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-lg object-cover">
+                            <div class="flex-grow">
+                                <h4 class="font-semibold text-primary">${item.name}</h4>
+                                <p class="text-gray-600 text-sm">₹${item.price.toLocaleString('en-IN')}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="quantity-btn text-gray-600 hover:text-red-500 transition-colors duration-200" data-id="${item.id}" data-action="decrease"><i class="fas fa-minus-circle"></i></button>
+                                <span class="font-bold">${item.quantity}</span>
+                                <button class="quantity-btn text-gray-600 hover:text-green-500 transition-colors duration-200" data-id="${item.id}" data-action="increase"><i class="fas fa-plus-circle"></i></button>
+                            </div>
+                            <button class="remove-from-cart-btn text-gray-500 hover:text-red-500 transition-colors duration-200" data-id="${item.id}">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        `;
+                        cartItemsContainer.appendChild(cartItem);
+                    });
+                }
+                cartTotalSpan.textContent = `₹${total.toLocaleString('en-IN')}`;
+            };
+
+            // Add to cart event listener
+            document.body.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-to-cart-btn')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    const productToAdd = products.find(p => p.id === productId);
+
+                    const existingItem = cart.find(item => item.id === productId);
+                    if (existingItem) {
+                        existingItem.quantity++;
+                    } else {
+                        cart.push({ ...productToAdd,
+                            quantity: 1
+                        });
+                    }
+
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+                    renderCart();
+                    e.target.textContent = 'Added!';
+                    e.target.classList.add('bg-green-500', 'hover:bg-green-600');
+                    setTimeout(() => {
+                        e.target.textContent = 'Add to Cart';
+                        e.target.classList.remove('bg-green-500', 'hover:bg-green-600');
+                    }, 1500);
+                }
+
+                // Handle quantity change
+                if (e.target.closest('.quantity-btn')) {
+                    const btn = e.target.closest('.quantity-btn');
+                    const productId = parseInt(btn.dataset.id);
+                    const action = btn.dataset.action;
+                    const item = cart.find(i => i.id === productId);
+
+                    if (item) {
+                        if (action === 'increase') {
+                            item.quantity++;
+                        } else if (action === 'decrease' && item.quantity > 1) {
+                            item.quantity--;
+                        }
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        updateCartCount();
+                        renderCart();
+                    }
+                }
+
+                // Handle remove item
+                if (e.target.closest('.remove-from-cart-btn')) {
+                    const btn = e.target.closest('.remove-from-cart-btn');
+                    const productId = parseInt(btn.dataset.id);
+                    cart = cart.filter(item => item.id !== productId);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+                    renderCart();
+                }
+            });
+
+            // Checkout button handler
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length > 0) {
+                    const successMessage = document.createElement('div');
+                    successMessage.className = 'fixed top-4 left-1/2 -translate-x-1/2 bg-green-500 text-white py-3 px-6 rounded-full shadow-lg z-50 transition-transform duration-300 transform scale-0';
+                    successMessage.innerHTML = `<i class="fas fa-check-circle mr-2"></i> Order Successfully Placed`;
+                    document.body.appendChild(successMessage);
+
+                    // Animate message
+                    setTimeout(() => {
+                        successMessage.classList.remove('scale-0');
+                        successMessage.classList.add('scale-100');
+                    }, 100);
+
+                    // Hide message after 3 seconds
+                    setTimeout(() => {
+                        successMessage.classList.remove('scale-100');
+                        successMessage.classList.add('scale-0');
+                        setTimeout(() => successMessage.remove(), 300);
+                    }, 3000);
+
+                    cart = [];
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+                    renderCart();
+                } else {
+                    const errorMessage = document.createElement('div');
+                    errorMessage.className = 'fixed top-4 left-1/2 -translate-x-1/2 bg-red-500 text-white py-3 px-6 rounded-full shadow-lg z-50 transition-transform duration-300 transform scale-0';
+                    errorMessage.innerHTML = `<i class="fas fa-exclamation-circle mr-2"></i> Your cart is empty.`;
+                    document.body.appendChild(errorMessage);
+
+                    setTimeout(() => {
+                        errorMessage.classList.remove('scale-0');
+                        errorMessage.classList.add('scale-100');
+                    }, 100);
+                    setTimeout(() => {
+                        errorMessage.classList.remove('scale-100');
+                        errorMessage.classList.add('scale-0');
+                        setTimeout(() => errorMessage.remove(), 300);
+                    }, 3000);
+                }
+            });
+
+            // Account Form Handler
+            accountForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('account-name').value;
+                const email = document.getElementById('account-email').value;
+
+                // Simple validation for demonstration
+                if (name && email) {
+                    const user = {
+                        name,
+                        email
+                    };
+                    localStorage.setItem('user', JSON.stringify(user));
+
+                    const successMessage = document.createElement('div');
+                    successMessage.className = 'fixed top-4 left-1/2 -translate-x-1/2 bg-green-500 text-white py-3 px-6 rounded-full shadow-lg z-50 transition-transform duration-300 transform scale-0';
+                    successMessage.innerHTML = `<i class="fas fa-check-circle mr-2"></i> Account for ${name} created!`;
+                    document.body.appendChild(successMessage);
+
+                    setTimeout(() => {
+                        successMessage.classList.remove('scale-0');
+                        successMessage.classList.add('scale-100');
+                    }, 100);
+                    setTimeout(() => {
+                        successMessage.classList.remove('scale-100');
+                        successMessage.classList.add('scale-0');
+                        setTimeout(() => successMessage.remove(), 300);
+                    }, 3000);
+
+                    accountForm.reset();
+                    closeAccountModalBtn.click();
+                }
+            });
+
+            // Contact Form Handler
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Simple client-side validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                if (name && email && message) {
+                    // For a real website, you would send this data to a backend server.
+                    // Example with fetch:
+                    /*
+                    fetch('YOUR_BACKEND_ENDPOINT', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ name, email, message }),
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Show success notification
+                        const successNotification = document.createElement('div');
+                        successNotification.className = 'notification-success';
+                        successNotification.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Message Sent Successfully';
+                        document.body.appendChild(successNotification);
+                        setTimeout(() => successNotification.classList.add('show'), 100);
+                        setTimeout(() => {
+                            successNotification.classList.remove('show');
+                            setTimeout(() => successNotification.remove(), 300);
+                        }, 3000);
+
+                        contactForm.reset();
+                    })
+                    .catch((error) => {
+                        console.error('Error:', error);
+                        // Handle error (e.g., show an error message)
+                    });
+                    */
+                    
+                    // Show success notification for this demo
+                    const successNotification = document.createElement('div');
+                    successNotification.className = 'notification-success';
+                    successNotification.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Message Sent Successfully';
+                    document.body.appendChild(successNotification);
+                    setTimeout(() => successNotification.classList.add('show'), 100);
+                    setTimeout(() => {
+                        successNotification.classList.remove('show');
+                        setTimeout(() => successNotification.remove(), 300);
+                    }, 3000);
+
+                    contactForm.reset();
+                }
+            });
+
+            // Handle search button click
+            searchBtn.addEventListener('click', () => {
+                const searchTerm = homeSearchInput.value.trim();
+                const matchedProduct = products.find(p => p.name.toLowerCase() === searchTerm.toLowerCase());
+                
+                // Navigate to the shop page
+                window.location.hash = '#shop';
+                renderPage('#shop');
+
+                // Render the filtered product(s)
+                if (matchedProduct) {
+                    renderProducts([matchedProduct]);
+                } else {
+                    renderProducts([]); // Pass an empty array to show "No tools found" message
+                }
+            });
+
+            categoryFilter.addEventListener('change', (e) => {
+                const searchTerm = homeSearchInput.value.trim();
+                // If a user filters by category after a search, reset to show all tools in that category
+                if (e.target.value === 'All Categories') {
+                    renderProducts(products);
+                } else {
+                    const filtered = products.filter(p => p.category === e.target.value);
+                    renderProducts(filtered);
+                }
+            });
+
+            // Initial render calls
+            renderProducts(products);
+            updateCartCount();
+            renderCart();
+        });
+    </script>
+</body>
+</html>
